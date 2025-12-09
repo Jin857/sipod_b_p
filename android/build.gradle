@@ -1,0 +1,82 @@
+group = 'com.example.sipod_b_p'
+version = '1.0-SNAPSHOT'
+
+buildscript {
+    // 修正：使用标准的 Kotlin Gradle Plugin 版本号
+    ext.kotlin_version = '1.9.22'
+
+    repositories {
+        google()
+        mavenCentral()
+    }
+
+    dependencies {
+        // 使用相对稳定的 Android Gradle Plugin (AGP) 版本
+        classpath 'com.android.tools.build:gradle:8.1.1'
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+
+android {
+    // 命名空间在 Groovy 中通常直接使用 namespace 属性
+    namespace 'com.example.sipod_b_p'
+
+    // 建议使用最新的稳定 API 级别
+    compileSdk 36
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs += 'src/main/kotlin'
+        }
+        test {
+            java.srcDirs += 'src/test/kotlin'
+        }
+    }
+
+    defaultConfig {
+        minSdk 24
+    }
+
+    dependencies {
+        // Kotlin 标准库依赖，使用修正后的版本
+        implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlin_version"
+
+        // AndroidX 兼容性库，支持 AppCompatActivity
+        implementation 'androidx.appcompat:appcompat:1.6.1'
+
+        // 单元测试依赖
+        testImplementation 'org.jetbrains.kotlin:kotlin-test'
+        testImplementation 'org.mockito:mockito-core:5.0.0'
+    }
+
+    testOptions {
+        unitTests.all {
+            useJUnitPlatform()
+
+            testLogging {
+               events 'passed', 'skipped', 'failed', 'standardOut', 'standardError'
+               outputs.upToDateWhen { false }
+               showStandardStreams = true
+            }
+        }
+    }
+}

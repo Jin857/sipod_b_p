@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+  package="com.example.sipod_b_p">
+  <application>
+        <activity
+            android:name="com.example.sipod_b_p.nativeActivity.CustomNativeActivity"
+            android:exported="true"
+            android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
+    </application>
+</manifest>
